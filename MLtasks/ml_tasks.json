@@ -839,6 +839,54 @@
             "requirements": {
                 "validation": "AUC/AP reported with deterministic sampling."
             }
+        },
+        {
+            "series": "Logistic Regression",
+            "level": 5,
+            "id": "logreg_lvl5_federated_sim",
+            "algorithm": "Federated Learning (Simulated FedAvg)",
+            "description": "Simulate Federated Learning with multiple virtual clients using Logistic Regression. Implement global aggregation (FedAvg) and evaluate the global model on both train and validation splits.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "implementation": "Simulate 5+ clients; local SGD for 1-5 epochs; global averaging of weights.",
+                "validation": "Global model accuracy > 0.85 on test/val set; improvement over randomized weights documented."
+            }
+        },
+        {
+            "series": "Neural Networks (MLP)",
+            "level": 5,
+            "id": "mlp_lvl5_stochastic_depth",
+            "algorithm": "MLP (Stochastic Depth)",
+            "description": "Implement an MLP with Stochastic Depth (randomly dropping layers during training). Evaluate the effect on generalization and compare train vs val performance.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "implementation": "Custom StochasticDepth module; survival probability tuning.",
+                "validation": "Assert validation accuracy > 0.90 on synthetic blobs; evaluate both train and val splits."
+            }
+        },
+        {
+            "series": "Convolutional Neural Networks",
+            "level": 5,
+            "id": "cnn_lvl5_squeeze_excitation",
+            "algorithm": "CNN (Squeeze-and-Excitation)",
+            "description": "Integrate Squeeze-and-Excitation (SE) blocks into a CNN backbone. Calibrate channel-wise features and evaluate on MNIST/FashionMNIST.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "implementation": "Global average pooling -> FC -> ReLU -> FC -> Sigmoid; multiply with input channels.",
+                "validation": "Accuracy > 0.98 on MNIST; evaluate both train and val splits."
+            }
+        },
+        {
+            "series": "Sequence Models (RNN/LSTM)",
+            "level": 5,
+            "id": "rnn_lvl5_bidirectional_attention",
+            "algorithm": "Bi-LSTM + Self-Attention",
+            "description": "Implement a Bidirectional LSTM followed by a Self-Attention mechanism for sequence classification. Evaluate on synthetic sequences with noisy patterns.",
+            "interface_protocol": "pytorch_task_v1",
+            "requirements": {
+                "implementation": "nn.LSTM(bidirectional=True); attention scoring; weighted context vector.",
+                "validation": "Accuracy > 0.90 on synthetic sequence task; evaluate both train and val splits."
+            }
         }
     ]
 }
